@@ -17,6 +17,7 @@ namespace QuizApp
 			quizManager.ShowQuiz();
 			int countOfRight= quizManager.CountOfRightAnswers();
 			Console.WriteLine($"Количество правильных ответов: {countOfRight}");
+			Console.ReadLine(); 
 		}
 	}
 }
