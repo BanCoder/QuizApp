@@ -1,12 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace QuizApp
+﻿namespace QuizApp
 {
-	internal class QuizQuestions
+	public class QuizQuestions
 	{
 		public string _questions;
 		public string[] _variants;

@@ -1,17 +1,18 @@
 ﻿using System;
-using System.IO;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.IO;
 
 namespace QuizApp
 {
-	internal class FileManager
+	public class FileManager
 	{
 		private List<QuizQuestions> _questions;
 		public FileManager(string filePath)
 		{
+			if (!File.Exists(filePath))
+			{
+				throw new FileNotFoundException($"Файл {filePath} не найден!"); 
+			}
 			_questions = ReadDataFromFile(filePath); 
 		}
 		public List<QuizQuestions> ReadDataFromFile(string filePath)
@@ -25,12 +26,19 @@ namespace QuizApp
 				{
 					continue;
 				}
-				string questions = parts[0];
-				string[] variants = new string[] { parts[1], parts[2], parts[3] };
-
-				if (int.TryParse(parts[4].Trim(), out int rightVariant))
+				try
 				{
-					_questions.Add(new QuizQuestions(questions, variants, rightVariant));
+					string questions = parts[0];
+					string[] variants = new string[] { parts[1], parts[2], parts[3] };
+
+					if (int.TryParse(parts[4].Trim(), out int rightVariant))
+					{
+						_questions.Add(new QuizQuestions(questions, variants, rightVariant));
+					}
+				}
+				catch(Exception ex)
+				{
+					Console.WriteLine($"Ошибка: {ex.Message}"); 
 				}
 			}
 			return _questions;
